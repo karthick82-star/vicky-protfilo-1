@@ -1,0 +1,249 @@
+/* ============================================================
+   Premium Bento Grid Portfolio - Vigneshwaran
+   ============================================================ */
+
+:root {
+  --bg-dark: #080808;
+  --card-bg: rgba(25, 25, 25, 0.6);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --text-main: #ffffff;
+  --text-muted: #aaaaaa;
+  
+  /* Brand Colors */
+  --c-red: #D9042B;
+  --c-yellow: #F2B705;
+  --c-wa: #25D366;
+  
+  --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  --border-radius: 24px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: 'Outfit', sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+  cursor: none; /* For custom cursor */
+}
+
+/* Custom Cursor */
+.cursor-dot, .cursor-outline {
+  position: fixed;
+  top: 0; left: 0;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  z-index: 9999;
+  pointer-events: none;
+}
+.cursor-dot { width: 8px; height: 8px; background-color: var(--c-red); }
+.cursor-outline {
+  width: 40px; height: 40px;
+  border: 2px solid var(--c-yellow);
+  transition: width 0.2s, height 0.2s, background-color 0.2s;
+}
+
+/* Loader */
+#loader {
+  position: fixed; inset: 0;
+  background: var(--bg-dark);
+  z-index: 10000;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  transition: opacity 0.5s ease;
+}
+.spinner {
+  width: 50px; height: 50px;
+  border: 3px solid rgba(255,255,255,0.1);
+  border-top-color: var(--c-red);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Typography & Accents */
+h1 { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800; line-height: 1.1; margin-bottom: 10px; }
+h2 { font-size: clamp(1.2rem, 2vw, 1.8rem); font-weight: 400; color: var(--text-muted); margin-bottom: 20px; }
+h3 { font-size: 1.5rem; font-weight: 600; margin-bottom: 15px; }
+.accent-red { color: var(--c-red); }
+.accent-yellow { color: var(--c-yellow); }
+.accent-white { color: #fff; }
+.icon-large { font-size: 2.5rem; margin-bottom: 15px; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 12px 24px; border-radius: 50px; font-weight: 600;
+  text-decoration: none; transition: var(--transition);
+  cursor: none; border: none; font-family: inherit; font-size: 0.95rem;
+}
+.btn-primary { background: var(--text-main); color: var(--bg-dark); }
+.btn-primary:hover { background: var(--c-red); color: white; }
+.btn-secondary { background: transparent; color: var(--text-main); border: 1px solid var(--card-border); }
+.btn-secondary:hover { border-color: var(--text-main); }
+.btn-whatsapp { border: 1px solid var(--c-wa); color: var(--c-wa); background: rgba(37, 211, 102, 0.1); }
+.btn-whatsapp:hover { background: var(--c-wa); color: #fff; }
+.btn-outline-yellow { border: 1px solid var(--c-yellow); color: var(--c-yellow); background: transparent; margin-top: 15px; }
+.btn-outline-yellow:hover { background: var(--c-yellow); color: #000; }
+.btn-whatsapp-solid { background: var(--c-wa); color: #fff; width: 100%; margin-top: 15px; }
+.w-100 { width: 100%; }
+
+/* Grid Layout */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: minmax(220px, auto);
+  gap: 20px;
+  grid-template-areas: 
+    "hero hero about skills"
+    "hero hero edu ncc"
+    "gallery gallery gallery loc"
+    "gallery gallery gallery contact"
+    "wa wa ai ai";
+}
+
+/* Glassmorphism Cards */
+.bento-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--card-border);
+  border-radius: var(--border-radius);
+  padding: 30px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+.bento-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+}
+
+/* Specific Card Styling */
+.hero-card { display: flex; align-items: center; justify-content: flex-start; padding: 40px; }
+.hero-bg-animated {
+  position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+  background: radial-gradient(circle, rgba(217,4,43,0.1) 0%, transparent 50%);
+  animation: pulseBg 10s infinite alternate; z-index: 0; pointer-events: none;
+}
+@keyframes pulseBg { 0% { transform: scale(1); } 100% { transform: scale(1.1) translate(5%, 5%); } }
+.hero-content { display: flex; gap: 40px; position: relative; z-index: 1; align-items: center; flex-wrap: wrap; }
+.photo-placeholder {
+  width: 200px; height: 200px; border-radius: 50%;
+  background: linear-gradient(135deg, #111, #222); border: 2px dashed rgba(255,255,255,0.2);
+  display: flex; align-items: center; justify-content: center; font-size: 3rem; color: var(--text-muted);
+}
+.hero-text p { max-width: 500px; color: var(--text-muted); margin-bottom: 25px; font-size: 1.1rem; }
+.hero-cta { display: flex; gap: 15px; flex-wrap: wrap; }
+
+/* Skills */
+.skill-list { list-style: none; margin-bottom: 20px; }
+.skill-list li { margin-bottom: 12px; font-size: 0.9rem; }
+.skill-list .bar { width: 100%; height: 6px; background: rgba(255,255,255,0.1); border-radius: 10px; margin-top: 5px; overflow: hidden; }
+.skill-list .fill { height: 100%; border-radius: 10px; }
+.fill.red { background: var(--c-red); }
+.fill.yellow { background: var(--c-yellow); }
+.fill.white { background: #fff; }
+.software-tags { display: flex; gap: 10px; flex-wrap: wrap; }
+.tag { padding: 5px 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; font-size: 0.8rem; }
+
+/* Map & Upload Placeholders */
+.map-placeholder, .cert-placeholder {
+  width: 100%; height: 150px; border-radius: 12px;
+  background: rgba(0,0,0,0.5); border: 1px dashed rgba(255,255,255,0.2);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: var(--text-muted); margin-top: 15px;
+}
+
+/* Gallery nested grid */
+.gallery-section { display: flex; flex-direction: column; }
+.gallery-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 150px; gap: 15px; flex: 1; margin-top: 15px;
+}
+.gallery-item { border-radius: 12px; overflow: hidden; position: relative; cursor: none; }
+.img-placeholder {
+  width: 100%; height: 100%; background: #1a1a1a; display: flex; align-items: center; justify-content: center;
+  color: var(--text-muted); font-weight: 600; border: 1px solid rgba(255,255,255,0.05); transition: transform 0.5s ease;
+}
+.gallery-item:hover .img-placeholder { transform: scale(1.05); background: #222; color: #fff; }
+.span-row { grid-row: span 2; }
+.span-col { grid-column: span 2; }
+
+/* Contact Details */
+.contact-details { display: flex; flex-direction: column; gap: 15px; margin-top: 20px; }
+.contact-details a { color: var(--text-main); text-decoration: none; display: flex; align-items: center; gap: 10px; transition: color 0.3s; }
+.contact-details a:hover { color: var(--c-yellow); }
+
+/* WA & AI Cards */
+.wa-promo-card { text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center; background: linear-gradient(135deg, rgba(25,25,25,0.6), rgba(37, 211, 102, 0.05)); }
+.wa-icon-large { font-size: 3.5rem; color: var(--c-wa); margin-bottom: 10px; }
+.ai-card { display: flex; flex-direction: column; }
+.ai-header { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+.ai-chat-placeholder { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 15px; }
+.ai-bubble { background: rgba(255,255,255,0.1); padding: 12px 15px; border-radius: 12px 12px 12px 0; font-size: 0.9rem; max-width: 80%; }
+.ai-input-area { display: flex; gap: 10px; }
+.ai-input-area input { flex: 1; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); padding: 10px 15px; border-radius: 20px; color: #fff; outline: none; }
+.ai-input-area button { background: var(--c-red); border: none; color: white; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: none; }
+
+/* Lightbox */
+.lightbox {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 10001; align-items: center; justify-content: center; backdrop-filter: blur(10px);
+}
+.lightbox-content { width: 80%; max-width: 800px; height: 70vh; background: #111; display: flex; align-items: center; justify-content: center; border-radius: 16px; border: 1px solid rgba(255,255,255,0.1); font-size: 2rem; color: #555; }
+.close-lightbox { position: absolute; top: 30px; right: 40px; font-size: 40px; color: white; cursor: pointer; }
+
+/* Floating Elements */
+.floating-wa {
+  position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px;
+  background: var(--c-wa); border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  color: white; font-size: 30px; box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);
+  z-index: 1000; text-decoration: none; transition: transform 0.3s;
+}
+.floating-wa:hover { transform: scale(1.1); }
+
+/* Animations */
+.reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.25, 0.8, 0.25, 1); }
+.reveal.active { opacity: 1; transform: translateY(0); }
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .bento-grid {
+    grid-template-areas: 
+      "hero hero hero hero"
+      "about skills edu ncc"
+      "gallery gallery gallery gallery"
+      "loc contact wa ai";
+  }
+}
+@media (max-width: 992px) {
+  .bento-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-areas: 
+      "hero hero"
+      "about skills"
+      "edu ncc"
+      "gallery gallery"
+      "loc contact"
+      "wa ai";
+  }
+  .hero-content { flex-direction: column; text-align: center; }
+  .hero-cta { justify-content: center; }
+}
+@media (max-width: 600px) {
+  .bento-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas: 
+      "hero" "about" "skills" "edu" "ncc" "gallery" "loc" "contact" "wa" "ai";
+  }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .cursor-dot, .cursor-outline { display: none; } /* Disable custom cursor on mobile */
+  body { cursor: auto; }
+  .btn, .gallery-item { cursor: pointer; }
+}

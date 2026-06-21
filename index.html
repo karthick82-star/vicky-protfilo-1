@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vigneshwaran | Premium Photographer</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web" defer></script>
+</head>
+<body>
+
+  <!-- Premium Loader -->
+  <div id="loader">
+    <div class="spinner"></div>
+    <h2>VIGNESHWARAN</h2>
+  </div>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-dot"></div>
+  <div class="cursor-outline"></div>
+
+  <main class="container">
+    <div class="bento-grid">
+
+      <!-- Hero Section -->
+      <div class="bento-card hero-card reveal" style="grid-area: hero;">
+        <div class="hero-bg-animated"></div>
+        <div class="hero-content">
+          <div class="profile-photo-area">
+            <div class="photo-placeholder">
+              <i class="ph ph-camera"></i>
+            </div>
+          </div>
+          <div class="hero-text">
+            <h3 class="accent-red">Hello, I am</h3>
+            <h1>Vigneshwaran</h1>
+            <h2>Passionate Photographer</h2>
+            <p>Capturing raw emotions and timeless moments. I transform ordinary scenes into extraordinary visual stories.</p>
+            <div class="hero-cta">
+              <a href="#gallery" class="btn btn-primary">View Gallery</a>
+              <a href="#contact" class="btn btn-secondary">Contact Me</a>
+              <a href="https://wa.me/910000000000" target="_blank" class="btn btn-whatsapp"><i class="ph-fill ph-whatsapp-logo"></i> Chat</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- About Card -->
+      <div class="bento-card about-card reveal" style="grid-area: about;">
+        <i class="ph ph-aperture icon-large accent-yellow"></i>
+        <h3>About Me</h3>
+        <p><strong>Passion:</strong> Photography</p>
+        <p>I am a creative storyteller, using my lens to freeze time and preserve memories with a cinematic, modern aesthetic.</p>
+      </div>
+
+      <!-- Skills Card -->
+      <div class="bento-card skills-card reveal" style="grid-area: skills;">
+        <h3>Core Skills</h3>
+        <ul class="skill-list">
+          <li><span>Photography</span> <div class="bar"><div class="fill red" style="width: 95%"></div></div></li>
+          <li><span>Photo Editing</span> <div class="bar"><div class="fill yellow" style="width: 90%"></div></div></li>
+          <li><span>Creative Composition</span> <div class="bar"><div class="fill white" style="width: 85%"></div></div></li>
+          <li><span>Storytelling</span> <div class="bar"><div class="fill red" style="width: 88%"></div></div></li>
+        </ul>
+        <div class="software-tags">
+          <span class="tag">Adobe Lightroom</span>
+          <span class="tag">Adobe Photoshop</span>
+        </div>
+      </div>
+
+      <!-- Education Card -->
+      <div class="bento-card education-card reveal" style="grid-area: edu;">
+        <i class="ph ph-graduation-cap icon-large accent-white"></i>
+        <h3>Education</h3>
+        <div class="timeline">
+          <div class="timeline-item">
+            <h4>B.A. English</h4>
+            <p class="accent-red">Bishop Heber College, Trichy</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- NCC Certificate Card -->
+      <div class="bento-card ncc-card reveal" style="grid-area: ncc;">
+        <div class="cert-header">
+          <i class="ph ph-medal icon-large accent-yellow"></i>
+          <h3>NCC Certificate</h3>
+        </div>
+        <div class="cert-placeholder">
+          <i class="ph ph-file-arrow-up"></i>
+          <span>Upload / Preview Area</span>
+        </div>
+        <button class="btn btn-outline-yellow w-100">Download / View</button>
+      </div>
+
+      <!-- Location Card -->
+      <div class="bento-card location-card reveal" style="grid-area: loc;">
+        <h3><i class="ph ph-map-pin accent-red"></i> Location</h3>
+        <p>Marakadai, Trichy</p>
+        <div class="map-placeholder">
+          <!-- Replace with actual Google Maps iframe -->
+          <div class="map-overlay">
+            <i class="ph ph-map-trifold"></i>
+            <span>Interactive Map Loading...</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gallery Section (Nested Grid) -->
+      <div class="bento-card gallery-section reveal" style="grid-area: gallery;" id="gallery">
+        <h3><i class="ph ph-image accent-white"></i> Selected Works</h3>
+        <div class="gallery-grid">
+          <div class="gallery-item" onclick="openLightbox(1)">
+            <div class="img-placeholder">Photo 1</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox(2)">
+            <div class="img-placeholder">Photo 2</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox(3)">
+            <div class="img-placeholder span-row">Photo 3</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox(4)">
+            <div class="img-placeholder">Photo 4</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox(5)">
+            <div class="img-placeholder">Photo 5</div>
+          </div>
+          <div class="gallery-item" onclick="openLightbox(6)">
+            <div class="img-placeholder span-col">Photo 6</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Info Card -->
+      <div class="bento-card contact-card reveal" style="grid-area: contact;" id="contact">
+        <h3>Let's Work Together</h3>
+        <div class="contact-details">
+          <a href="tel:+910000000000"><i class="ph ph-phone accent-yellow"></i> +91 00000 00000</a>
+          <a href="mailto:email@example.com"><i class="ph ph-envelope accent-red"></i> email@example.com</a>
+          <a href="https://instagram.com" target="_blank"><i class="ph ph-instagram-logo accent-white"></i> @vigneshwaran_clicks</a>
+        </div>
+      </div>
+
+      <!-- Animated WhatsApp Card -->
+      <div class="bento-card wa-promo-card reveal" style="grid-area: wa;">
+        <div class="wa-content">
+          <i class="ph-fill ph-whatsapp-logo wa-icon-large"></i>
+          <h4>Book a Shoot</h4>
+          <p>Available for freelance projects.</p>
+          <a href="https://wa.me/910000000000" target="_blank" class="btn btn-whatsapp-solid">Message Now</a>
+        </div>
+      </div>
+
+      <!-- AI Chatbot Card -->
+      <div class="bento-card ai-card reveal" style="grid-area: ai;">
+        <div class="ai-header">
+          <i class="ph ph-robot accent-red"></i>
+          <h3>Ask My Assistant</h3>
+        </div>
+        <div class="ai-chat-placeholder">
+          <div class="ai-bubble">Hi! How can I help you regarding my photography services?</div>
+          <div class="ai-input-area">
+            <input type="text" placeholder="Type a message...">
+            <button><i class="ph ph-paper-plane-right"></i></button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox">
+    <span class="close-lightbox" onclick="closeLightbox()">&times;</span>
+    <div class="lightbox-content">
+      <div id="lightbox-img-placeholder">Photo Preview</div>
+    </div>
+  </div>
+
+  <!-- Floating Elements -->
+  <a href="https://wa.me/910000000000" class="floating-wa" target="_blank">
+    <i class="ph-fill ph-whatsapp-logo"></i>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
